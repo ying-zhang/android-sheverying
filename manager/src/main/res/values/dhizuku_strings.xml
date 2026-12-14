@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dhizuku_tab">DeviceOwner</string>
+    <string name="dhizuku_admin_description">Allows Sheverying to freeze and unfreeze apps when it is an owner.</string>
+    <string name="dhizuku_access_title">Management access</string>
+    <string name="dhizuku_checking">Checking management access…</string>
+    <string name="dhizuku_unavailable">Activate Dhizuku or set up Sheverying as an owner to freeze apps.</string>
+    <string name="dhizuku_needs_permission">A Dhizuku-compatible owner is available. Grant access to freeze apps.</string>
+    <string name="dhizuku_connected">Connected to Dhizuku</string>
+    <string name="dhizuku_device_owner">Sheverying is the device owner.</string>
+    <string name="dhizuku_profile_owner">Sheverying is the profile owner. Freezing applies to this profile.</string>
+    <string name="dhizuku_authorize">Grant Dhizuku access</string>
+    <string name="dhizuku_setup_title">Setup guide</string>
+    <string name="dhizuku_setup_external">Open Dhizuku and follow its setup guide to activate it as the owner. Then return here and grant Sheverying access.</string>
+    <string name="dhizuku_setup_local">To use Sheverying as the owner, enable USB debugging and run one of the commands below from your computer. Android may require removing accounts or extra users first. Profile ownership applies to the profile where you run the command.</string>
+    <string name="dhizuku_device_command">Device owner</string>
+    <string name="dhizuku_profile_command">Profile owner</string>
+    <string name="dhizuku_refresh">Refresh app and permission status</string>
+    <string name="dhizuku_load_failed">Could not load management access or apps. Refresh to retry.</string>
+    <string name="dhizuku_permission_failed">Dhizuku access was not granted. Check the authorization in Dhizuku.</string>
+    <string name="dhizuku_change_failed">Android could not change the freeze status. Check permissions and try again.</string>
+    <string name="dhizuku_apps_title">Freeze apps</string>
+    <string name="dhizuku_system_app">System app</string>
+    <string name="dhizuku_search">Search app name or package</string>
+    <string name="dhizuku_empty">No matching apps.</string>
+    <string name="dhizuku_freeze">Freeze</string>
+    <string name="dhizuku_thaw">Unfreeze</string>
+    <string name="dhizuku_confirm">Freeze %1$s? It will disappear from the launcher and cannot run until you unfreeze it here.</string>
+</resources>

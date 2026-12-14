@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dhizuku_tab">设备管理员</string>
+    <string name="dhizuku_admin_description">允许作为所有者的 Sheverying 冻结和解冻应用。</string>
+    <string name="dhizuku_access_title">管理权限</string>
+    <string name="dhizuku_checking">正在检查管理权限…</string>
+    <string name="dhizuku_unavailable">激活 Dhizuku，或将 Sheverying 设为所有者后即可冻结应用。</string>
+    <string name="dhizuku_needs_permission">已连接兼容 Dhizuku 的所有者，请授权 Sheverying 冻结应用。</string>
+    <string name="dhizuku_connected">已连接 Dhizuku</string>
+    <string name="dhizuku_device_owner">Sheverying 已成为设备所有者。</string>
+    <string name="dhizuku_profile_owner">Sheverying 已成为资料所有者，冻结仅作用于当前资料。</string>
+    <string name="dhizuku_authorize">授予 Dhizuku 权限</string>
+    <string name="dhizuku_setup_title">设置说明</string>
+    <string name="dhizuku_setup_external">打开 Dhizuku，按应用内的说明将其激活为所有者，再返回此页授权 Sheverying。</string>
+    <string name="dhizuku_setup_local">如需将 Sheverying 设为所有者，开启 USB 调试后在电脑上运行下列其中一条命令。Android 可能要求先移除账号或其他用户。资料所有者只管理运行命令时所在的资料。</string>
+    <string name="dhizuku_device_command">设备所有者</string>
+    <string name="dhizuku_profile_command">资料所有者</string>
+    <string name="dhizuku_refresh">刷新应用和权限状态</string>
+    <string name="dhizuku_load_failed">无法读取管理权限或应用，请刷新重试。</string>
+    <string name="dhizuku_permission_failed">未获得 Dhizuku 权限，请在 Dhizuku 中检查授权。</string>
+    <string name="dhizuku_change_failed">Android 无法更改冻结状态，请检查权限后重试。</string>
+    <string name="dhizuku_apps_title">冻结应用</string>
+    <string name="dhizuku_system_app">系统应用</string>
+    <string name="dhizuku_search">搜索应用名称或包名</string>
+    <string name="dhizuku_empty">没有匹配的应用。</string>
+    <string name="dhizuku_freeze">冻结</string>
+    <string name="dhizuku_thaw">解冻</string>
+    <string name="dhizuku_confirm">冻结 %1$s？应用会从启动器中隐藏，且在此处解冻前无法运行。</string>
+</resources>

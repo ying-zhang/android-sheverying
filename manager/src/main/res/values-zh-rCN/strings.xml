@@ -337,7 +337,7 @@
 
     <!-- Appearance - navigation & motion blur -->
     <string name="settings_swipe_between_tabs"><![CDATA[在标签页之间滑动]]></string>
-    <string name="settings_swipe_between_tabs_summary"><![CDATA[在主界面左右滑动以切换状态和设置]]></string>
+    <string name="settings_swipe_between_tabs_summary"><![CDATA[在主界面左右滑动以切换标签页]]></string>
     <string name="settings_motion_blur"><![CDATA[动态模糊]]></string>
     <string name="settings_motion_blur_summary"><![CDATA[在标签页之间滑动以及上下滚动列表时对内容应用模糊]]></string>
     <string name="settings_motion_blur_intensity"><![CDATA[动态模糊程度]]></string>

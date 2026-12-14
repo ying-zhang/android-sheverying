@@ -13,12 +13,20 @@ Sheverying 是面向 Android 的 Shizuku / Shevery 服务管理器，基于 Shiz
 
 启动方式和后台恢复能力会受到 Android 版本、厂商系统及设备设置影响。
 
+## Dhizuku 与应用冻结
+
+打开底部 **设备管理员** 标签页。如果当前设备或资料已由 Dhizuku 管理，点 **授予 Dhizuku 权限**。也可以打开 **设置说明**，复制 ADB 命令把 Sheverying 设为设备所有者或当前资料的所有者。授权后可按应用名称或包名查找已安装的应用，包括系统内置应用。冻结会把应用从启动器中隐藏，已冻结的应用仍可在本页解冻。
+
+上游 Shevery 15.0.r1151 的所有者功能还包括通过 DPM 启用 ADB、安装和卸载应用、委派 Android 管理范围、转移或停用所有者。Shevery 担任所有者时，也能向第三方应用提供 Dhizuku API，支持一次性授权、授权名单和兼容套件。上游提供了应用隐藏接口和冻结权限委派，新标签页提供直接操作入口。
+
+上游在 14.6 系列移除了通过 Dhizuku 启动 Shevery 服务的路径。此页的冻结操作使用 Android 设备策略，适用于当前用户或资料。[上游所有者指南](https://github.com/HmnDev-Tech/shevery/blob/0dbe6afa/docs/device-owner.md) · [移除启动入口的提交](https://github.com/HmnDev-Tech/shevery/commit/4b8cb5e1)
+
 ## 兼容性
 
 - 应用 ID 为 `cn.ying.sherverying`。
 - 保留 Shizuku 兼容 authority `moe.shizuku.privileged.api` 和相关服务接口。
 - 最低支持 Android 11（API 30）。
-- 当前版本为 `14.6.4`，`versionCode` 为 `70`。应用、服务和 API 版本从根目录 `version.properties` 读取。
+- 当前版本为 `14.6.5`，`versionCode` 为 `71`。应用、服务和 API 版本从根目录 `version.properties` 读取。
 
 覆盖安装需要 APK 使用与设备上已安装版本相同的签名密钥。使用不同密钥构建的 APK 需要先卸载旧版，卸载可能清除应用数据。若要继续给现有安装升级，请安全保管并使用同一 release keystore。
 

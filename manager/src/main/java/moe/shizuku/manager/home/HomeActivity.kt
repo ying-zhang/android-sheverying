@@ -46,6 +46,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AcUnit
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.NearMe
 import androidx.compose.material.icons.rounded.Settings
@@ -95,6 +96,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -118,6 +120,7 @@ import moe.shizuku.manager.adb.AdbArm
 import moe.shizuku.manager.adb.AdbStarter
 import moe.shizuku.manager.settings.SettingsSection
 import moe.shizuku.manager.app.AppActivity
+import moe.shizuku.manager.dhizuku.DhizukuScreen
 import moe.shizuku.manager.management.ApplicationManagementActivity
 import moe.shizuku.manager.management.appsViewModel
 import moe.shizuku.manager.model.ServiceStatus
@@ -150,6 +153,7 @@ import moe.shizuku.manager.module.ModuleSettings
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.drop
 
 abstract class HomeActivity : AppActivity() {
 
@@ -348,26 +352,19 @@ abstract class HomeActivity : AppActivity() {
                     ) { innerPadding ->
                     Box(modifier = Modifier.padding(innerPadding).fillMaxSize()) {
                         val pagerState = rememberPagerState(
-                            initialPage = selectedTab.coerceIn(0, 1),
-                            pageCount = { 2 }
+                            initialPage = selectedTab.coerceIn(0, 2),
+                            pageCount = { 3 }
                         )
-                        LaunchedEffect(selectedTab, swipeBetweenTabs) {
-                            if (swipeBetweenTabs && pagerState.currentPage != selectedTab) {
-                                try {
-                                    pagerState.animateScrollToPage(selectedTab.coerceIn(0, 1))
-                                } catch (_: Exception) {
+                        LaunchedEffect(swipeBetweenTabs) {
+                            if (swipeBetweenTabs) {
+                                snapshotFlow { pagerState.settledPage }.drop(1).collect { page ->
+                                    selectedTab = page
                                 }
                             }
                         }
-                        LaunchedEffect(
-                            pagerState.currentPage,
-                            pagerState.isScrollInProgress,
-                            swipeBetweenTabs
-                        ) {
-                            if (swipeBetweenTabs && !pagerState.isScrollInProgress &&
-                                selectedTab != pagerState.currentPage
-                            ) {
-                                selectedTab = pagerState.currentPage
+                        LaunchedEffect(selectedTab, swipeBetweenTabs) {
+                            if (swipeBetweenTabs && pagerState.settledPage != selectedTab) {
+                                pagerState.animateScrollToPage(selectedTab)
                             }
                         }
                         val tabContent: @Composable (Int) -> Unit = { targetTab ->
@@ -427,11 +424,14 @@ abstract class HomeActivity : AppActivity() {
                                     },
                                     listState = homeListState
                                 )
-                                else -> moe.shizuku.manager.settings.SettingsScreen(
+                                1 -> moe.shizuku.manager.settings.SettingsScreen(
                                     listState = settingsListState,
                                     targetSection = settingsTargetSection,
                                     onTargetSectionConsumed = { settingsTargetSection = null }
                                 )
+                                2 -> if (selectedTab == 2 || pagerState.currentPage == 2) {
+                                    DhizukuScreen()
+                                }
                             }
                                 }
                         }
@@ -478,7 +478,8 @@ abstract class HomeActivity : AppActivity() {
                 }
                 val navItems = listOf(
                     NavItem(stringResource(R.string.home_tab_status), Icons.Rounded.Home),
-                    NavItem(stringResource(R.string.settings_title), Icons.Rounded.Settings)
+                    NavItem(stringResource(R.string.settings_title), Icons.Rounded.Settings),
+                    NavItem(stringResource(R.string.dhizuku_tab), Icons.Rounded.AcUnit)
                 )
 
                 if (useClassicNav) {

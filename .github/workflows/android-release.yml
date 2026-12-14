@@ -88,9 +88,13 @@ jobs:
           set -euo pipefail
           VERSION_NAME="$(sed -n 's/^versionName=//p' version.properties)"
           APK="out/apk/sheverying-v${VERSION_NAME}-release.apk"
+          RELEASE_FLAGS=()
+          if [[ "$(sed -n 's/^releaseChannel=//p' version.properties)" == 'prerelease' ]]; then
+            RELEASE_FLAGS+=(--prerelease --latest=false)
+          fi
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "$APK" --clobber
-            gh release edit "$GITHUB_REF_NAME" --title "Sheverying ${VERSION_NAME}（versionCode $(sed -n 's/^versionCode=//p' version.properties)）" --notes-file "$RUNNER_TEMP/release-notes.md"
+            gh release edit "$GITHUB_REF_NAME" "${RELEASE_FLAGS[@]}" --title "Sheverying ${VERSION_NAME}（versionCode $(sed -n 's/^versionCode=//p' version.properties)）" --notes-file "$RUNNER_TEMP/release-notes.md"
           else
-            gh release create "$GITHUB_REF_NAME" "$APK" --title "Sheverying ${VERSION_NAME}（versionCode $(sed -n 's/^versionCode=//p' version.properties)）" --notes-file "$RUNNER_TEMP/release-notes.md"
+            gh release create "$GITHUB_REF_NAME" "$APK" "${RELEASE_FLAGS[@]}" --verify-tag --title "Sheverying ${VERSION_NAME}（versionCode $(sed -n 's/^versionCode=//p' version.properties)）" --notes-file "$RUNNER_TEMP/release-notes.md"
           fi
