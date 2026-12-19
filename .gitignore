@@ -27,4 +27,4 @@ signing.properties
 .agents/
 /tmp/
 /tools/
-
+*.apk
