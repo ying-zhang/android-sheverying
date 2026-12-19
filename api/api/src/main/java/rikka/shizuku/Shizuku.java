@@ -8,6 +8,7 @@ import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_PATCH_VE
 import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_SECONTEXT;
 import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_UID;
 import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_VERSION;
+import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_VERSION_NAME;
 import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SHOULD_SHOW_REQUEST_PERMISSION_RATIONALE;
 import static rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_ALLOWED;
 
@@ -41,6 +42,7 @@ public class Shizuku {
     private static int serverUid = -1;
     private static int serverApiVersion = -1;
     private static int serverPatchVersion = -1;
+    private static String serverVersionName = null;
     private static String serverContext = null;
     private static boolean permissionGranted = false;
     private static boolean shouldShowRequestPermissionRationale = false;
@@ -54,6 +56,7 @@ public class Shizuku {
             serverUid = data.getInt(BIND_APPLICATION_SERVER_UID, -1);
             serverApiVersion = data.getInt(BIND_APPLICATION_SERVER_VERSION, -1);
             serverPatchVersion = data.getInt(BIND_APPLICATION_SERVER_PATCH_VERSION, -1);
+            serverVersionName = data.getString(BIND_APPLICATION_SERVER_VERSION_NAME);
             serverContext = data.getString(BIND_APPLICATION_SERVER_SECONTEXT);
             permissionGranted = data.getBoolean(BIND_APPLICATION_PERMISSION_GRANTED, false);
             shouldShowRequestPermissionRationale = data.getBoolean(BIND_APPLICATION_SHOULD_SHOW_REQUEST_PERMISSION_RATIONALE, false);
@@ -139,6 +142,8 @@ public class Shizuku {
             service = null;
             serverUid = -1;
             serverApiVersion = -1;
+            serverPatchVersion = -1;
+            serverVersionName = null;
             serverContext = null;
             permissionGranted = false;
 
@@ -526,6 +531,12 @@ public class Shizuku {
             return -1;
         }
         return serverUid;
+    }
+
+    /** Returns the running service release name, or null for older services. */
+    @Nullable
+    public static String getServerVersionName() {
+        return serverVersionName;
     }
 
     /**

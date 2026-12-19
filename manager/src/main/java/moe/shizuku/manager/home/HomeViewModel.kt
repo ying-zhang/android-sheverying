@@ -62,7 +62,8 @@ class HomeViewModel : ViewModel() {
 
 
         ShizukuSystemApis.checkPermission(Manifest.permission.API_V23, BuildConfig.APPLICATION_ID, 0)
-        return ServiceStatus(uid, apiVersion, patchVersion, seContext, permissionTest)
+        return ServiceStatus(uid, apiVersion, patchVersion, seContext, permissionTest,
+            Shizuku.getServerVersionName())
     }
 
     fun reload() {

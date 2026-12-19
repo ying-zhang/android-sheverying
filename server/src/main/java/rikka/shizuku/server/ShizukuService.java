@@ -8,6 +8,7 @@ import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_PATCH_VE
 import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_SECONTEXT;
 import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_UID;
 import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_VERSION;
+import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_VERSION_NAME;
 import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SHOULD_SHOW_REQUEST_PERMISSION_RATIONALE;
 import static rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_ALLOWED;
 import static rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_IS_ONETIME;
@@ -357,6 +358,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         Bundle reply = new Bundle();
         reply.putInt(BIND_APPLICATION_SERVER_UID, OsUtils.getUid());
         reply.putInt(BIND_APPLICATION_SERVER_VERSION, replyServerVersion);
+        reply.putString(BIND_APPLICATION_SERVER_VERSION_NAME, ShizukuApiConstants.SERVER_VERSION_NAME);
         reply.putString(BIND_APPLICATION_SERVER_SECONTEXT, OsUtils.getSELinuxContext());
         reply.putInt(BIND_APPLICATION_SERVER_PATCH_VERSION, ShizukuApiConstants.SERVER_PATCH_VERSION);
         if (!isManager) {

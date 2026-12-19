@@ -1412,12 +1412,9 @@ private fun buildServiceSummary(context: android.content.Context, status: Servic
     if (!status.isRunning) return ""
 
     val user = if (status.uid == 0) "root" else "adb"
-    val version = "${status.apiVersion}.${status.patchVersion}"
-    val latestVersion = "${Shizuku.getLatestServiceVersion()}.${ShizukuApiConstants.SERVER_PATCH_VERSION}"
-    val raw = if (
-        status.apiVersion != Shizuku.getLatestServiceVersion() ||
-        status.patchVersion != ShizukuApiConstants.SERVER_PATCH_VERSION
-    ) {
+    val version = status.displayVersion
+    val latestVersion = ShizukuApiConstants.SERVER_VERSION_NAME
+    val raw = if (version != latestVersion) {
         context.getString(R.string.home_status_service_version_update, user, version, latestVersion)
     } else {
         context.getString(R.string.home_status_service_version, user, version)

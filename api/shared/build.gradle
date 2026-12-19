@@ -26,6 +26,7 @@ tasks.register('generateShizukuVersion') {
 
 /** Generated from version.properties. Do not edit. */
 final class ShizukuVersions {
+    static final String SERVER_VERSION_NAME = "${releaseName}";
     static final int SERVER_VERSION = ${matcher.group(1)};
     static final int SERVER_PATCH_VERSION = ${matcher.group(2)};
 

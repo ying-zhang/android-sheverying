@@ -6,8 +6,8 @@ import static androidx.annotation.RestrictTo.Scope.LIBRARY_GROUP_PREFIX;
 
 public class ShizukuApiConstants {
 
-    // major.minor from version.properties, generated into ShizukuVersions.
-    // The status page shows these as the running service version.
+    // Release name and protocol versions generated from version.properties.
+    public static final String SERVER_VERSION_NAME = ShizukuVersions.SERVER_VERSION_NAME;
     public static final int SERVER_VERSION = ShizukuVersions.SERVER_VERSION;
     public static final int SERVER_PATCH_VERSION = ShizukuVersions.SERVER_PATCH_VERSION;
 
@@ -34,6 +34,7 @@ public class ShizukuApiConstants {
 
     // bind application
     public static final String BIND_APPLICATION_SERVER_VERSION = "shizuku:attach-reply-version";
+    public static final String BIND_APPLICATION_SERVER_VERSION_NAME = "shizuku:attach-reply-version-name";
     public static final String BIND_APPLICATION_SERVER_PATCH_VERSION = "shizuku:attach-reply-patch-version";
     public static final String BIND_APPLICATION_SERVER_UID = "shizuku:attach-reply-uid";
     public static final String BIND_APPLICATION_SERVER_SECONTEXT = "shizuku:attach-reply-secontext";
