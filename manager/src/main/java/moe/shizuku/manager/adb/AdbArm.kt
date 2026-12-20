@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.provider.Settings
-import android.util.Log
+import moe.shizuku.manager.diagnostics.StartupLog as Log
 /**
  * Single choke point for arming / disarming adbd.
  *

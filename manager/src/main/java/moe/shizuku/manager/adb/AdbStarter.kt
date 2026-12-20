@@ -33,6 +33,7 @@ object AdbStarter {
         source: moe.shizuku.manager.worker.AdbStartPolicy.Source = moe.shizuku.manager.worker.AdbStartPolicy.Source.MANUAL,
         checkAllowed: () -> Unit = {},
     ) {
+        moe.shizuku.manager.diagnostics.StartupLog.i("AdbStarter", "start port=$port preferTcp=$preferTcp source=$source")
         val intentRevision = moe.shizuku.manager.worker.AdbStartWorker.intentRevision()
         val sourceRevision = moe.shizuku.manager.worker.AdbStartWorker.sourceRevision(source)
         val guard = {
@@ -56,7 +57,10 @@ object AdbStarter {
             connectWithRetry(host, targetPort, key, connectionAttempts, source, guard) { client, checkActive ->
                 ShizukuSettings.setLastLaunchMode(ShizukuSettings.LaunchMethod.ADB)
                 ShizukuSettings.setLastAdbPort(targetPort)
-                client.shellCommand(Starter.internalCommand, listener,
+                client.shellCommand(Starter.internalCommand, { bytes ->
+                    moe.shizuku.manager.diagnostics.StartupLog.i("StarterOutput", String(bytes, Charsets.UTF_8))
+                    listener?.invoke(bytes)
+                },
                     checkAllowed = { checkActive(); guard() }, markPossiblyDispatched = markPossiblyDispatched)
             }
             // Do not clear adb_wifi_enabled here. On many phones that write restarts
@@ -113,6 +117,7 @@ object AdbStarter {
             checkActive()
             checkAllowed()
             try {
+                moe.shizuku.manager.diagnostics.StartupLog.i("AdbStarter", "switch TCP $currentPort -> $targetPort")
                 client.command("tcpip:$targetPort")
             } catch (e: IOException) {
                 // Expected: adbd restarts (dropping TCP/TLS socket) when switching to TCP mode.

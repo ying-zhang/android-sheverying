@@ -6,7 +6,7 @@ import android.net.nsd.NsdServiceInfo
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
+import moe.shizuku.manager.diagnostics.StartupLog as Log
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.Observer
 import java.io.IOException

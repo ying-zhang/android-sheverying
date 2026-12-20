@@ -14,7 +14,7 @@ import android.net.NetworkRequest
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.provider.Settings
-import android.util.Log
+import moe.shizuku.manager.diagnostics.StartupLog as Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.work.*
@@ -222,6 +222,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         private suspend fun scheduleWork(context: Context, requestedSource: AdbStartPolicy.Source,
                                  revision: Long, sourceEpochs: Map<AdbStartPolicy.Source, Long>,
                                  wake: Boolean, readiness: Boolean): Boolean {
+            Log.i(AppConstants.TAG, "schedule requested=$requestedSource wake=$wake readiness=$readiness revision=$revision")
             val boot = Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, -1)
             val bootIdentity = if (boot >= 0) boot.toString() else
                 runCatching { java.io.File("/proc/sys/kernel/random/boot_id").readText().trim() }
@@ -267,6 +268,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             // Check readiness inside doWork instead of persisting a network snapshot.
             val needsWifiLink = refreshNeedsWifiLink()
 
+            Log.i(AppConstants.TAG, "schedule source=$source policy=$policy pending=${pending.map { it.id.toString() + ":" + it.state + ":" + it.runAttemptCount }} generation=$generation")
             val request = OneTimeWorkRequestBuilder<AdbStartWorker>()
                 .addTag(generation)
                 .addTag(RECOVERY_POLICY_TAG)
@@ -361,6 +363,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 
     override suspend fun doWork(): Result {
+        Log.snapshot("ADB work id=$id attempt=$runAttemptCount input=$inputData")
         val source = runCatching {
             AdbStartPolicy.Source.valueOf(inputData.getString(SOURCE) ?: "BOOT")
         }.getOrDefault(AdbStartPolicy.Source.BOOT)
@@ -605,6 +608,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     currentCoroutineContext().ensureActive()
                     if (!stillAllowed() || Shizuku.pingBinder()) return@withTimeoutOrNull true
                     val port = discoverPort()
+                    Log.i(AppConstants.TAG, "ADB work id=$id candidate=$port source=$source attempt=$runAttemptCount")
                     try {
                         AdbStarter.start("127.0.0.1", port, applicationContext,
                             connectionAttempts = 2, preferTcp = AdbStarter.TCP_MODE_PORT !in excludedPorts,
@@ -644,6 +648,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 ShizukuReceiverStarter.WorkerState.STOPPED
             )
 
+            Log.i(AppConstants.TAG, "ADB work id=$id completed binder=${Shizuku.pingBinder()}")
             return Result.success()
         } catch (e: CancellationException) {
             Log.i(

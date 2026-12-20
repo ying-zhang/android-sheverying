@@ -9,7 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.content.Context
-import android.util.Log
+import moe.shizuku.manager.diagnostics.StartupLog as Log
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import kotlinx.coroutines.CoroutineScope
@@ -66,6 +66,7 @@ object AdbNetworkObserver {
                 val request = AdbStartWorker.wifiNetworkRequest()
                 val callback = object : ConnectivityManager.NetworkCallback() {
                     override fun onAvailable(network: Network) {
+                        Log.snapshot("Wi-Fi network available")
                         onUnmeteredAvailable(app)
                     }
                 }
@@ -73,6 +74,7 @@ object AdbNetworkObserver {
                 cm.registerNetworkCallback(request, callback)
                 val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
                     override fun onChange(selfChange: Boolean) {
+                        Log.snapshot("adb_wifi_enabled changed")
                         if (Settings.Global.getInt(app.contentResolver, "adb_wifi_enabled", 0) == 1) {
                             onWirelessDebugEnabled(app)
                         }

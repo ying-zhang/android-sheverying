@@ -7,7 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
-import android.util.Log
+import moe.shizuku.manager.diagnostics.StartupLog as Log
 import moe.shizuku.manager.AppConstants
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.LaunchMethod
@@ -30,6 +30,7 @@ class BootCompleteReceiver : BroadcastReceiver() {
             return
         }
 
+        Log.snapshot("broadcast ${intent.action}")
         val pending = goAsync()
         val app = context.applicationContext
         BroadcastWork.boot.run(pending::finish, onTimeout = {
@@ -97,6 +98,7 @@ class BootCompleteReceiver : BroadcastReceiver() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 // This build arms adbd through WRITE_SECURE_SETTINGS.
                 if (!AdbArm.canArm(context)) {
+                    Log.w(AppConstants.TAG, "Boot start permission gate rejected; canArm=${AdbArm.canArm(context)} sdk=${Build.VERSION.SDK_INT}")
                     moe.shizuku.manager.service.StartupNotificationManager.showFailed(
                         context,
                         context.getString(moe.shizuku.manager.R.string.notification_startup_no_permission)
@@ -111,6 +113,7 @@ class BootCompleteReceiver : BroadcastReceiver() {
                 if (needsWifiLink
                     && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                     && context.checkSelfPermission(NEARBY_WIFI_DEVICES) != PackageManager.PERMISSION_GRANTED) {
+                    Log.w(AppConstants.TAG, "Boot start permission gate rejected; canArm=${AdbArm.canArm(context)} sdk=${Build.VERSION.SDK_INT}")
                     moe.shizuku.manager.service.StartupNotificationManager.showFailed(
                         context,
                         context.getString(moe.shizuku.manager.R.string.notification_startup_no_permission)
@@ -127,6 +130,7 @@ class BootCompleteReceiver : BroadcastReceiver() {
                     && Build.VERSION.SDK_INT >= SDK_ANDROID_17
                     && context.checkSelfPermission(ACCESS_LOCAL_NETWORK_PERMISSION)
                             != PackageManager.PERMISSION_GRANTED) {
+                    Log.w(AppConstants.TAG, "Boot start permission gate rejected; canArm=${AdbArm.canArm(context)} sdk=${Build.VERSION.SDK_INT}")
                     moe.shizuku.manager.service.StartupNotificationManager.showFailed(
                         context,
                         context.getString(moe.shizuku.manager.R.string.notification_startup_no_permission)

@@ -56,10 +56,16 @@ class ShizukuApplication : Application(), androidx.work.Configuration.Provider {
         AppCompatDelegate.setDefaultNightMode(nightMode)
     }
 
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        moe.shizuku.manager.diagnostics.StartupLog.init(this)
+    }
+
     override fun onCreate() {
         super.onCreate()
         application = this
         init(this)
+        moe.shizuku.manager.diagnostics.StartupLog.snapshot("application initialized")
         if (getSystemService(android.os.UserManager::class.java)?.isUserUnlocked == true) {
             startupScope.launch {
                 moe.shizuku.manager.utils.LegacyUpdateCleanup.cancel(this@ShizukuApplication)

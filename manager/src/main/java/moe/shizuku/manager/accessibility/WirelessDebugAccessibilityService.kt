@@ -3,7 +3,7 @@ package moe.shizuku.manager.accessibility
 import android.accessibilityservice.AccessibilityService
 import android.os.Build
 import android.os.SystemClock
-import android.util.Log
+import moe.shizuku.manager.diagnostics.StartupLog as Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import moe.shizuku.manager.ShizukuSettings

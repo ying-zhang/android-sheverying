@@ -7,7 +7,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import android.util.Log
+import moe.shizuku.manager.diagnostics.StartupLog as Log
 import androidx.core.app.NotificationCompat
 import moe.shizuku.manager.R
 import moe.shizuku.manager.AppConstants
@@ -112,6 +112,7 @@ object ShizukuReceiverStarter {
     }
 
     fun updateNotification(context: Context, state: WorkerState) {
+        Log.i("ReceiverStarter", "worker notification state=$state")
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         // STOPPED means "no notification" — explicitly cancel any stale one
         // (previously returned without cancelling, leaving a stale "stopped"

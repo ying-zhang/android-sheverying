@@ -1,6 +1,6 @@
 package moe.shizuku.manager.utils
 
-import android.util.Log
+import moe.shizuku.manager.diagnostics.StartupLog as Log
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.channels.awaitClose

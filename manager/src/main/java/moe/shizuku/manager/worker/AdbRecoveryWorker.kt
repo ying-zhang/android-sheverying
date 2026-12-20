@@ -15,6 +15,7 @@ import rikka.shizuku.Shizuku
 /** Best-effort fallback when connectivity/settings events were missed. Timing is not exact. */
 class AdbRecoveryWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
+        moe.shizuku.manager.diagnostics.StartupLog.snapshot("periodic recovery work")
         if (moe.shizuku.manager.utils.UserHandleCompat.myUserId() > 0 ||
             !ShizukuSettings.getStartOnBootAdb() ||
             ShizukuSettings.getLastLaunchMode() != ShizukuSettings.LaunchMethod.ADB ||

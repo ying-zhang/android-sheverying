@@ -2,7 +2,7 @@
 
 package moe.shizuku.manager.ktx
 
-import android.util.Log
+import moe.shizuku.manager.diagnostics.StartupLog as Log
 
 import moe.shizuku.manager.module.ModuleSettings
 
@@ -25,6 +25,7 @@ inline fun <reified T> T.logv(tag: String, message: String, throwable: Throwable
 inline fun <reified T> T.logi(tag: String, message: String, throwable: Throwable? = null) = Log.i(tag, message, throwable)
 inline fun <reified T> T.logw(tag: String, message: String, throwable: Throwable? = null) = Log.w(tag, message, throwable)
 inline fun <reified T> T.logd(tag: String, message: String, throwable: Throwable? = null) {
-    if (ModuleSettings.isVerboseLogging()) Log.d(tag, message, throwable)
+    moe.shizuku.manager.diagnostics.StartupLog.record("D", tag, message, throwable)
+    if (ModuleSettings.isVerboseLogging()) android.util.Log.d(tag, message, throwable)
 }
 inline fun <reified T> T.loge(tag: String, message: String, throwable: Throwable? = null) = Log.e(tag, message, throwable)
