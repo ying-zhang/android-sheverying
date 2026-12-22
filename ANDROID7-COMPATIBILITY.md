@@ -52,3 +52,15 @@ adb shell cmd package path cn.ying.sheverying
 ```
 
 14.6.7 新包正式构建成功；manager 106 项、server 5 项单元测试通过，原生查询 27 项检查通过，含依赖模块的 Release Lint 为 0 错误。新增身份集成测试验证安装包、服务端常量、诊断/兼容 Provider 和四个外部控制 action 一致。制品最低 API 24、主 DEX 与 rish DEX 均为 037，四架构启动器均含新包名且不含旧包名，正式签名证书与上述 14.6.6 相同。制品 `out/apk/sheverying-v14.6.7-release.apk`，同步副本 `C:/Desktop/y/ding/out/ndsc-api24/sheverying-v14.6.7-api24-release.apk`，SHA-256 `8236BE10E150E213FAF5428593BE421A2E1594F5D9EE69595BBE49D5E20BE137`。未安装到真机；上面的实机激活问题需在新包上复测。
+
+## 14.6.8：无 shebang 的 pm 脚本
+
+实机 14.6.7 的 `pm path query failed (status=32512)` 解码后为退出码 127，来自原生入口执行查询命令失败。维护者采集到 `/system/bin/pm` 的前三行是普通注释，第一行不是 `#!`；同时在交互 shell 中执行 `pm path cn.ying.sheverying` 能正确返回 `/data/app/cn.ying.sheverying-2/base.apk`。这确认了上一版遗漏：这个 Android 7 ROM 的 pm 是没有 shebang 的脚本，直接 execl 无法启动它，交互 shell 会自动补上解释器。
+
+14.6.8（versionCode 74）改为显式执行 `/system/bin/sh /system/bin/pm path cn.ying.sheverying`。超时和 APK 校验不变；同时保留查询 stderr，在执行失败时打印 errno、解码后的退出码和最多 512 字节的查询输出，便于定位其他 ROM 差异。现有日志中的原始 linker 警告不会阻止进入原生入口，仍不修改 ELF 标志。
+
+本次改动仅在 compat-api24 分支。main 版最低 API 30，继续使用原有的 `cmd package path`；Ding 的三个分支已在 v177 完成包名更正，无需为本次 pm 脚本修复再改动或递增。
+
+新包仍为 `cn.ying.sheverying`，使用正式原签名。已经迁移到 14.6.7 新包名的手机可直接覆盖升级到 14.6.8；仍安装历史错误包名的手机，继续按前面的首次迁移步骤处理。实际激活还需维护者安装新包后复测。
+
+14.6.8 正式构建成功，27 项原生查询检查通过，Release Lint 为 0 错误。主程序和内置 rish DEX 均为 037，四架构原生启动器均核验包含 shell 执行路径和新的错误诊断，签名证书未变化。制品 `out/apk/sheverying-v14.6.8-release.apk`，同步副本 `C:/Desktop/y/ding/out/ndsc-api24/sheverying-v14.6.8-api24-release.apk`，SHA-256 `2C39D7CEB8C9DCCC24CED41E516A516DEA483B27470F254D6FF8BF008518FC85`。此次仅修改原生入口和版本信息，未重复执行上一版已通过的 111 项 JVM 单元测试；本机没有连接该真机，尚未验证新包实际激活。

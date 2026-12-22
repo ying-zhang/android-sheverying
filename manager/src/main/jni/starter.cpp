@@ -395,19 +395,24 @@ static std::string query_manager_package(manager_apk::Query query) {
     if (child == 0) {
         close(output[0]);
         dup2(output[1], STDOUT_FILENO);
+        dup2(output[1], STDERR_FILENO);
         close(output[1]);
         int null_fd = open("/dev/null", O_RDWR);
         if (null_fd >= 0) {
             dup2(null_fd, STDIN_FILENO);
-            dup2(null_fd, STDERR_FILENO);
             if (null_fd > STDERR_FILENO) close(null_fd);
         }
         if (use_pm) {
-            execl("/system/bin/pm", "pm", "path", PACKAGE_NAME, nullptr);
+            // Android 7 ships pm as a script without a shebang. execve cannot
+            // run it directly (ENOEXEC); an interactive shell silently adds
+            // this interpreter fallback, but our native starter must do it.
+            execl("/system/bin/sh", "sh", "/system/bin/pm", "path", PACKAGE_NAME, nullptr);
         } else {
             execl("/system/bin/cmd", "cmd", "package", "path", PACKAGE_NAME, nullptr);
         }
-        _exit(127);
+        const int exec_errno = errno;
+        dprintf(STDERR_FILENO, "exec %s failed: errno=%d (%s)\n", command, exec_errno, strerror(exec_errno));
+        _exit(126);
     }
     close(output[1]);
     if (child < 0) { close(output[0]); return {}; }
@@ -453,11 +458,17 @@ static std::string query_manager_package(manager_apk::Query query) {
         return {};
     }
     if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
-        printf("warn: %s query failed (status=%d)\n", command, status);
+        if (WIFEXITED(status)) {
+            printf("warn: %s query failed (exit=%d)\n", command, WEXITSTATUS(status));
+        } else {
+            printf("warn: %s query terminated (signal=%d)\n", command, WTERMSIG(status));
+        }
+        if (!response.empty()) printf("warn: package query output: %.512s\n", response.c_str());
         return {};
     }
     if (manager_apk::path_from_output(response).empty()) {
         printf("warn: %s returned no base APK for %s\n", command, PACKAGE_NAME);
+        if (!response.empty()) printf("warn: package query output: %.512s\n", response.c_str());
     }
     return response;
 }
