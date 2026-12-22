@@ -2,6 +2,8 @@
 
 14.6.7（versionCode 73）将历史拼写错误的 `cn.ying.sherverying` 改为 `cn.ying.sheverying`，main 和 compat-api24 同步。Ding 的 main、ndsc、ndsc-api24 从 v177 起使用新包名；打卡助手自身仍为 `cn.ying.ding`。
 
+Android 7 请使用 compat-api24 的 14.6.8（versionCode 74）：14.6.7 的包名已正确，但启动器对无 shebang 的系统 pm 脚本缺少显式 shell 调用。此修复无需再次更改 Ding v177 或普通 main 版。
+
 改动覆盖 applicationId、原生启动器、服务端管理器查找、ServiceStarter、内置 rish、Tasker 直接控制广播及拒绝原因字段、权限分组、Binder 扩展字段和诊断 Provider。上游 Shizuku 的兼容权限、Java 类名和通用 Provider 别名继续沿用，不影响既有 Shizuku 客户端协议。
 
 ## 手机迁移顺序
