@@ -5,6 +5,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AdbRecoveryPolicyTest {
+    @Test fun `old Android without a listener needs computer activation instead of wireless discovery`() {
+        assertTrue(AdbRecoveryPolicy.requiresComputerActivation(24, false))
+        assertTrue(AdbRecoveryPolicy.requiresComputerActivation(29, false))
+        assertFalse(AdbRecoveryPolicy.requiresComputerActivation(24, true))
+        assertFalse(AdbRecoveryPolicy.requiresComputerActivation(30, false))
+        assertFalse(AdbRecoveryPolicy.requiresComputerActivation(37, false))
+    }
     @Test fun listenerAppearingAfterEnqueueRemovesWifiRequirementAndDisappearanceRestoresIt() {
         assertTrue(AdbRecoveryPolicy.needsWifiLink(false, false))
         assertFalse(AdbRecoveryPolicy.needsWifiLink(false, true))

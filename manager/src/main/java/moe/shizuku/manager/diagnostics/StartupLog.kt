@@ -31,14 +31,21 @@ object StartupLog {
             "boot=${runCatching { File("/proc/sys/kernel/random/boot_id").readText().trim() }.getOrDefault("unknown")}")
         writer.execute {
             runCatching {
-                context.getSystemService(android.app.ActivityManager::class.java)
-                    ?.getHistoricalProcessExitReasons(context.packageName, 0, 3)?.forEach {
-                        record("I", "ProcessExit", "time=${it.timestamp} process=${it.processName} " +
-                            "reason=${it.reason} status=${it.status} importance=${it.importance} description=${it.description}")
-                    }
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                    recordProcessExits(context)
+                }
             }
         }
         timer.scheduleWithFixedDelay({ snapshot("heartbeat") }, 1, 15, TimeUnit.MINUTES)
+    }
+
+    @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.R)
+    private fun recordProcessExits(context: Context) {
+        context.getSystemService(android.app.ActivityManager::class.java)
+            ?.getHistoricalProcessExitReasons(context.packageName, 0, 3)?.forEach {
+                record("I", "ProcessExit", "time=${it.timestamp} process=${it.processName} " +
+                    "reason=${it.reason} status=${it.status} importance=${it.importance} description=${it.description}")
+            }
     }
 
     fun snapshot(reason: String) {

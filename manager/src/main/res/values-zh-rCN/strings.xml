@@ -1,4 +1,5 @@
 <resources>
+    <string name="legacy_adb_activation_required">Android 10 及以下系统重启后需要电脑激活，或使用已经开启的 TCP ADB。请通过 USB 连接电脑并运行首页显示的启动命令；无线调试配对需要 Android 11 及以上。</string>
     <string name="accessibility_navigate_up"><![CDATA[返回上一级]]></string>
     <string name="accessibility_close"><![CDATA[关闭]]></string>
     <string name="accessibility_more_options"><![CDATA[更多选项]]></string>

@@ -603,7 +603,8 @@ abstract class HomeActivity : AppActivity() {
                         onDismissRequest = { showWadbNotEnabledDialog = false },
                         text = {
                             Text(
-                                text = stringResource(R.string.dialog_wireless_adb_not_enabled),
+                                text = stringResource(if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R)
+                                    R.string.legacy_adb_activation_required else R.string.dialog_wireless_adb_not_enabled),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1168,14 +1169,17 @@ private fun QuickActionsPills(
             if (isPrimaryUser) {
                 QuickActionPill(
                     icon = Icons.Rounded.Wifi,
-                    label = stringResource(R.string.home_quick_wireless),
+                    label = stringResource(if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R)
+                        R.string.home_quick_tcp else R.string.home_quick_wireless),
                     onClick = onStartWirelessAdb
                 )
-                QuickActionPill(
-                    icon = Icons.Rounded.NearMe,
-                    label = stringResource(R.string.adb_pairing),
-                    onClick = onPairWirelessAdb
-                )
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    QuickActionPill(
+                        icon = Icons.Rounded.NearMe,
+                        label = stringResource(R.string.adb_pairing),
+                        onClick = onPairWirelessAdb
+                    )
+                }
             }
         }
     }

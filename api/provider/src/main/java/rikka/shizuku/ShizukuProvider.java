@@ -114,6 +114,9 @@ public class ShizukuProvider extends ContentProvider {
      *
      * @param context Context
      */
+    // API 33+ explicitly uses NOT_EXPORTED below; older Android versions do
+    // not support that flag. Keep their original registration overload.
+    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
     public static void requestBinderForNonProviderProcess(@NonNull Context context) {
         if (isProviderProcess) {
             return;

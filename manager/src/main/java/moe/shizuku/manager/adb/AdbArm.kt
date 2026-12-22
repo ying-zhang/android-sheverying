@@ -64,6 +64,7 @@ object AdbArm {
      * Never throws, so it is safe to call from a receiver.
      */
     fun armWifiEnabled(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return false
         val app = context.applicationContext
         return when (method(app)) {
             Method.WRITE_SECURE_SETTINGS -> putInt(app, ADB_WIFI_ENABLED, 1)
@@ -72,6 +73,7 @@ object AdbArm {
     }
 
     fun disarmWifiEnabled(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return false
         val app = context.applicationContext
         return when (method(app)) {
             Method.WRITE_SECURE_SETTINGS -> putInt(app, ADB_WIFI_ENABLED, 0)
@@ -109,8 +111,8 @@ object AdbArm {
             Settings.Global.putInt(cr, Settings.Global.ADB_ENABLED, 1)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 Settings.Global.putInt(cr, ADB_WIFI_ENABLED, 1)
+                Settings.Global.putLong(cr, ADB_ALLOWED_CONNECTION_TIME, 0L)
             }
-            Settings.Global.putLong(cr, ADB_ALLOWED_CONNECTION_TIME, 0L)
             true
         } catch (e: Throwable) {
             Log.e(TAG, "arming adbd via WRITE_SECURE_SETTINGS failed", e)

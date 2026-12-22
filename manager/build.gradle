@@ -67,6 +67,9 @@ android {
     }
     lint {
         checkReleaseBuilds true
+        // The manager ships the server and starter as well: their API 24
+        // compatibility must be checked along with the UI.
+        checkDependencies true
     }
     testOptions {
         unitTests.includeAndroidResources = true

@@ -18,7 +18,7 @@ Startup and background recovery depend on the Android version, device vendor, an
 - Application ID: `cn.ying.sheverying`.
 - For the renamed package, follow the [migration steps](PACKAGE-MIGRATION.md); uninstall the previous package first.
 - Retains the Shizuku-compatible authority `moe.shizuku.privileged.api` and related service interfaces.
-- Minimum Android version: Android 11 (API 30).
+- Minimum Android version: Android 7.0 (API 24). Non-rooted Android 10 and older devices generally need computer-assisted activation after reboot; wireless-debugging pairing still requires Android 11 or newer. See [compatibility notes](ANDROID7-COMPATIBILITY.md).
 - Current version: `14.6.5`, `versionCode` `71`. App, service, and API versions are read from the root `version.properties` file.
 
 An update can be installed over an existing app only when it is signed with the same key. An APK signed with a different key requires uninstalling the existing app first, which may remove app data. Keep the release keystore secure and reuse it for upgrades to existing installations.

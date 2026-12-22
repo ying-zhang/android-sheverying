@@ -2,6 +2,9 @@ package moe.shizuku.manager.worker
 
 /** Scheduling decisions for pending work; running discoveries must be preserved. */
 internal object AdbRecoveryPolicy {
+    fun requiresComputerActivation(sdk: Int, hasLocalListener: Boolean): Boolean =
+        sdk < 30 && !hasLocalListener
+
     fun needsWifiLink(isTelevision: Boolean, hasLocalListener: Boolean): Boolean =
         !isTelevision && !hasLocalListener
 

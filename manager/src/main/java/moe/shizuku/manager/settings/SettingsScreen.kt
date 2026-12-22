@@ -837,14 +837,16 @@ private fun LazyListScope.applicationSectionContent(
                 checked = disableLockScreen,
                 onCheckedChange = onDisableLockScreenChange
             )
-            GroupDivider()
-            SwitchSettingsRow(
-                icon = R.drawable.ic_wadb_24,
-                title = stringResource(R.string.settings_auto_pair_wireless_debug),
-                summary = stringResource(R.string.settings_auto_pair_wireless_debug_summary),
-                checked = autoPairWirelessDebug,
-                onCheckedChange = onAutoPairWirelessDebugChange
-            )
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                GroupDivider()
+                SwitchSettingsRow(
+                    icon = R.drawable.ic_wadb_24,
+                    title = stringResource(R.string.settings_auto_pair_wireless_debug),
+                    summary = stringResource(R.string.settings_auto_pair_wireless_debug_summary),
+                    checked = autoPairWirelessDebug,
+                    onCheckedChange = onAutoPairWirelessDebugChange
+                )
+            }
             GroupDivider()
             SectionHeader(stringResource(R.string.settings_service_group))
             SwitchSettingsRow(
@@ -862,14 +864,16 @@ private fun LazyListScope.applicationSectionContent(
                 checked = notifyDeath,
                 onCheckedChange = onNotifyDeathChange
             )
-            GroupDivider()
-            SwitchSettingsRow(
-                icon = R.drawable.ic_adb_24dp,
-                title = stringResource(R.string.settings_wifi_reassert_title),
-                summary = stringResource(R.string.settings_wifi_reassert_summary),
-                checked = wifiReassert,
-                onCheckedChange = onWifiReassertChange
-            )
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                GroupDivider()
+                SwitchSettingsRow(
+                    icon = R.drawable.ic_adb_24dp,
+                    title = stringResource(R.string.settings_wifi_reassert_title),
+                    summary = stringResource(R.string.settings_wifi_reassert_summary),
+                    checked = wifiReassert,
+                    onCheckedChange = onWifiReassertChange
+                )
+            }
             GroupDivider()
             SwitchSettingsRow(
                 icon = R.drawable.ic_adb_24dp,

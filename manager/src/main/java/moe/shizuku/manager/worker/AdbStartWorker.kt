@@ -440,6 +440,15 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
             // WRITE_SECURE_SETTINGS arms adbd and prevents pairing-key expiry.
             AdbArm.arm(applicationContext)
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R &&
+                AdbRecoveryPolicy.requiresComputerActivation(Build.VERSION.SDK_INT,
+                    EnvironmentUtils.getLiveAdbTcpPorts().isNotEmpty())) {
+                ShizukuReceiverStarter.updateNotification(applicationContext,
+                    ShizukuReceiverStarter.WorkerState.STOPPED)
+                moe.shizuku.manager.service.StartupNotificationManager.showFailed(applicationContext,
+                    applicationContext.getString(R.string.legacy_adb_activation_required))
+                return Result.success()
+            }
             val needsWifiLink = refreshNeedsWifiLink()
             if (needsWifiLink && !isWifiConnected(applicationContext)) {
                 ShizukuReceiverStarter.updateNotification(applicationContext,
@@ -467,6 +476,10 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     // is stale (e.g., fresh reboot before the service started(, fall through to mDNS
                     // so the worker still discovers the live random wireless port.
                     liveTcpPort
+                } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+                    // A TCP listener can disappear after the check above. Old
+                    // Android has no TLS pairing endpoint to discover instead.
+                    error(applicationContext.getString(R.string.legacy_adb_activation_required))
                 } else {
                     // mDNS advert can go stale when Wi-Fi drops and reconnects (the
                     // Framework never re-publishes _adb-tls-connect(; adbd's TLS

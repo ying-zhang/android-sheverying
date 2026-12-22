@@ -1,4 +1,5 @@
 <resources>
+    <string name="legacy_adb_activation_required">Android 10 and earlier require activation from a computer after reboot, or an already active TCP ADB connection. Connect by USB and run the start command shown on the home page; wireless-debugging pairing requires Android 11 or later.</string>
     <string name="app_name" translatable="false">Sheverying</string>
 
     <!-- To translators: you can leave your here -->

@@ -14,6 +14,7 @@ import android.annotation.SuppressLint;
 import android.content.ComponentName;
 import android.content.pm.PackageInfo;
 import android.os.Binder;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
@@ -250,14 +251,20 @@ public abstract class UserServiceManager {
             synchronized (this) {
                 if (record.removed || record.pendingDestroy) return;
                 // Redirect output to /dev/null: no unconsumed pipes can block the child.
-                process = new ProcessBuilder("sh").redirectOutput(new java.io.File("/dev/null"))
-                        .redirectError(new java.io.File("/dev/null")).start();
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    process = new ProcessBuilder("sh").redirectOutput(new java.io.File("/dev/null"))
+                            .redirectError(new java.io.File("/dev/null")).start();
+                } else {
+                    // ProcessBuilder redirection is API 26+. exec replaces the
+                    // wrapper shell so destroy() still targets the stdin reader.
+                    process = new ProcessBuilder("sh", "-c", "exec sh > /dev/null 2>&1").start();
+                }
             }
             try (OutputStream os = process.getOutputStream()) {
                 os.write(cmd.getBytes(StandardCharsets.UTF_8));
                 os.flush();
             }
-            if (!process.waitFor(15, TimeUnit.SECONDS)) {
+            if (!waitForProcess(process, 15, TimeUnit.SECONDS)) {
                 throw new java.io.IOException("User service shell timed out");
             }
             failed = process.exitValue() != 0;
@@ -267,13 +274,34 @@ public abstract class UserServiceManager {
             failed = true;
         } finally {
             if (process != null) {
-                process.destroyForcibly();
+                destroyProcess(process);
                 try { process.getOutputStream().close(); } catch (java.io.IOException ignored) {}
                 try { process.getInputStream().close(); } catch (java.io.IOException ignored) {}
                 try { process.getErrorStream().close(); } catch (java.io.IOException ignored) {}
             }
         }
         if (failed) dropRecordIfNotAttachedLocked(record);
+    }
+
+    static boolean waitForProcess(Process process, long timeout, TimeUnit unit) throws InterruptedException {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) return process.waitFor(timeout, unit);
+        long budget = unit.toNanos(timeout);
+        long start = System.nanoTime();
+        while (true) {
+            try {
+                process.exitValue();
+                return true;
+            } catch (IllegalThreadStateException running) {
+                long remaining = budget - (System.nanoTime() - start);
+                if (remaining <= 0) return false;
+                TimeUnit.NANOSECONDS.sleep(Math.min(remaining, TimeUnit.MILLISECONDS.toNanos(100)));
+            }
+        }
+    }
+
+    static void destroyProcess(Process process) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) process.destroyForcibly();
+        else process.destroy();
     }
 
     private void dropRecordIfNotAttachedLocked(UserServiceRecord record) {

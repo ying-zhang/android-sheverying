@@ -26,7 +26,7 @@ Sheverying 是面向 Android 的 Shizuku / Shevery 服务管理器，基于 Shiz
 - 应用 ID 为 `cn.ying.sheverying`。
 - 更正包名后的首次安装请按[迁移步骤](PACKAGE-MIGRATION.md)操作，旧包需先卸载。
 - 保留 Shizuku 兼容 authority `moe.shizuku.privileged.api` 和相关服务接口。
-- 最低支持 Android 11（API 30）。
+- 最低支持 Android 7.0（API 24）。Android 10 及以下非 root 设备重启后通常需要电脑激活；系统无线调试配对仍仅限 Android 11 及以上。详见 [旧版兼容说明](ANDROID7-COMPATIBILITY.md)。
 - 当前版本为 `14.6.5`，`versionCode` 为 `71`。应用、服务和 API 版本从根目录 `version.properties` 读取。
 
 覆盖安装需要 APK 使用与设备上已安装版本相同的签名密钥。使用不同密钥构建的 APK 需要先卸载旧版，卸载可能清除应用数据。若要继续给现有安装升级，请安全保管并使用同一 release keystore。

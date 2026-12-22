@@ -20,6 +20,7 @@
 #include "selinux.h"
 #include "cgroup.h"
 #include "logging.h"
+#include "manager_apk.h"
 
 #ifdef DEBUG
 #define JAVA_DEBUGGABLE
@@ -382,8 +383,12 @@ static void kill_old_processes() {
     });
 }
 
-// Do not let an unresponsive package service hold a launch indefinitely.
-static std::string installed_manager_apk() {
+// Each query is bounded to five seconds, including EOF/child exit. Even with
+// the compatibility fallback, an unresponsive package service cannot hold a
+// launch for more than the original ten-second lookup budget.
+static std::string query_manager_package(manager_apk::Query query) {
+    const bool use_pm = query == manager_apk::Query::Pm;
+    const char *command = use_pm ? "pm path" : "cmd package path";
     int output[2];
     if (pipe(output) != 0) return {};
     pid_t child = fork();
@@ -397,7 +402,11 @@ static std::string installed_manager_apk() {
             dup2(null_fd, STDERR_FILENO);
             if (null_fd > STDERR_FILENO) close(null_fd);
         }
-        execl("/system/bin/cmd", "cmd", "package", "path", PACKAGE_NAME, nullptr);
+        if (use_pm) {
+            execl("/system/bin/pm", "pm", "path", PACKAGE_NAME, nullptr);
+        } else {
+            execl("/system/bin/cmd", "cmd", "package", "path", PACKAGE_NAME, nullptr);
+        }
         _exit(127);
     }
     close(output[1]);
@@ -408,7 +417,7 @@ static std::string installed_manager_apk() {
         clock_gettime(CLOCK_MONOTONIC, &now);
         return static_cast<int64_t>(now.tv_sec) * 1000 + now.tv_nsec / 1000000;
     };
-    const int64_t deadline = millis() + 10000;
+    const int64_t deadline = millis() + 5000;
     std::string response;
     bool eof = false;
     bool reaped = false;
@@ -440,22 +449,21 @@ static std::string installed_manager_apk() {
     if (!reaped) {
         kill(child, SIGKILL);
         while (waitpid(child, &status, 0) < 0 && errno == EINTR) {}
+        printf("warn: %s query did not complete within limits\n", command);
         return {};
     }
-    if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) return {};
-    size_t offset = 0;
-    while (offset < response.size()) {
-        size_t end = response.find('\n', offset);
-        std::string line = response.substr(offset, end == std::string::npos ? end : end - offset);
-        if (!line.empty() && line.back() == '\r') line.pop_back();
-        if (line.compare(0, 8, "package:") == 0) {
-            auto path = line.substr(8);
-            if (path.size() >= 9 && path.compare(path.size() - 9, 9, "/base.apk") == 0) return path;
-        }
-        if (end == std::string::npos) break;
-        offset = end + 1;
+    if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+        printf("warn: %s query failed (status=%d)\n", command, status);
+        return {};
     }
-    return {};
+    if (manager_apk::path_from_output(response).empty()) {
+        printf("warn: %s returned no base APK for %s\n", command, PACKAGE_NAME);
+    }
+    return response;
+}
+
+static std::string installed_manager_apk() {
+    return manager_apk::installed_path(android_get_device_api_level(), query_manager_package);
 }
 
 static bool validate_manager_apk(const std::string &requested, const std::string &installed) {
@@ -525,6 +533,7 @@ int main(int argc, char *argv[]) {
     if (apk_path.empty()) apk_path = installed_apk;
 
     printf("info: apk path is %s\n", apk_path.c_str());
+    fflush(stdout);
     if (!validate_manager_apk(apk_path, installed_apk)) {
         perrorf("fatal: manager APK is invalid, outdated, or package lookup failed; keeping existing server\n");
         exit(EXIT_FATAL_PM_PATH);
