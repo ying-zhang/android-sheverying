@@ -43,7 +43,7 @@ Android 11 的历史进程退出记录仅在 API 30 以上查询；旧系统仍�
 
 原生查询回归测试位于 `manager/src/test/cpp/manager_apk_test.cpp`，包含 27 项检查，覆盖 API 24/25/26/30/36 的命令顺序、查询失败回退、旧版和现代路径、split APK、CRLF、空输出和无效路径。Windows 可使用本机 LLVM-MinGW 的 `clang++.exe -std=c++17 -Wall -Wextra -Werror -O2 -static manager/src/test/cpp/manager_apk_test.cpp -o out/manager-apk-test.exe` 编译运行。
 
-设备暂未通过本机 ADB 连接，仍需覆盖安装后验证电脑激活及 Binder 授权。如果仍失败，先保留完整启动日志，并采集以下只读结果；不要清除应用数据：
+设备暂未通过本机 ADB 连接，仍需按迁移步骤安装新包后验证电脑激活及 Binder 授权。如果仍失败，先保留完整启动日志，并采集以下只读结果；不要清除应用数据：
 
 ```text
 adb shell getprop ro.build.version.sdk
