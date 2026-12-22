@@ -8,7 +8,7 @@ android {
     defaultConfig {
         versionCode rootProject.ext.versionCode
         versionName rootProject.ext.versionName
-        buildConfigField "String", "MANAGER_APPLICATION_ID", "\"cn.ying.sherverying\""
+        buildConfigField "String", "MANAGER_APPLICATION_ID", "\"cn.ying.sheverying\""
     }
     buildTypes {
         debug {

@@ -26,22 +26,22 @@ object PluginContract {
     /** Stable token supplied by the local checkout or CI release configuration. */
     val BUILTIN_AUTH_TOKEN: String get() = GeneratedAutomationToken.VALUE
     const val EXTRA_AUTH = "auth"
-    const val EXTRA_REJECTION_REASON = "cn.ying.sherverying.extra.REJECTION_REASON"
+    const val EXTRA_REJECTION_REASON = "cn.ying.sheverying.extra.REJECTION_REASON"
     const val REJECTION_CONNECTOR_DISABLED = "connector_disabled"
     const val REJECTION_TOKEN_MISSING = "token_missing"
     const val REJECTION_TOKEN_INVALID = "token_invalid"
     const val VALUE_CONDITION_RUNNING = "running"
 
-    const val MANAGER_PACKAGE = "cn.ying.sherverying"
+    const val MANAGER_PACKAGE = "cn.ying.sheverying"
     const val PLUGIN_RECEIVER = "com.hamondev.shevery.tasker.PluginReceiver"
     const val MANAGER_CONTROL_RECEIVER = "moe.shizuku.manager.receiver.SheveryControlReceiver"
     const val ACTION_START_SERVER = "moe.shizuku.manager.action.START_SERVER"
     const val ACTION_STOP_SERVER = "moe.shizuku.manager.action.STOP_SERVER"
 
-    const val ACTION_DIRECT_START = "cn.ying.sherverying.action.START_SERVER"
-    const val ACTION_DIRECT_STOP = "cn.ying.sherverying.action.STOP_SERVER"
-    const val ACTION_DIRECT_RESTART = "cn.ying.sherverying.action.RESTART_SERVER"
-    const val ACTION_DIRECT_TOGGLE = "cn.ying.sherverying.action.TOGGLE_SERVER"
+    const val ACTION_DIRECT_START = "cn.ying.sheverying.action.START_SERVER"
+    const val ACTION_DIRECT_STOP = "cn.ying.sheverying.action.STOP_SERVER"
+    const val ACTION_DIRECT_RESTART = "cn.ying.sheverying.action.RESTART_SERVER"
+    const val ACTION_DIRECT_TOGGLE = "cn.ying.sheverying.action.TOGGLE_SERVER"
 
     const val CHANNEL_ID_ALERTS = "automation_alerts"
     const val NOTIFICATION_ID_AUTH = 1450

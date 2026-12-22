@@ -34,7 +34,7 @@ files from a connected device, run:
 $destination = Join-Path $PWD ('startup-logs-' + (Get-Date -Format yyyyMMdd-HHmmss))
 New-Item -ItemType Directory -Path $destination | Out-Null
 foreach ($name in @('startup.log', 'startup.log.1', 'startup.log.2', 'startup.log.3', 'startup.log.4')) {
-    & adb shell content read --uri "content://cn.ying.sherverying.diagnostics/$name" 2>$null |
+    & adb shell content read --uri "content://cn.ying.sheverying.diagnostics/$name" 2>$null |
         Set-Content -LiteralPath (Join-Path $destination $name) -Encoding utf8
 }
 ```

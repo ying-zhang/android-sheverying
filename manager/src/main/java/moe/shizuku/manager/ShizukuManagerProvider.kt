@@ -18,7 +18,7 @@ class ShizukuManagerProvider : ShizukuProvider() {
 
     companion object {
         private const val EXTRA_BINDER = "moe.shizuku.privileged.api.intent.extra.BINDER"
-        private const val EXTRA_BINDER_SHEVERY = "cn.ying.sherverying.intent.extra.BINDER"
+        private const val EXTRA_BINDER_SHEVERY = "cn.ying.sheverying.intent.extra.BINDER"
         private const val METHOD_SEND_USER_SERVICE = "sendUserService"
     }
 

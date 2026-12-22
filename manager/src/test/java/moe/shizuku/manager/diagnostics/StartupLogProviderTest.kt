@@ -18,12 +18,12 @@ import org.robolectric.shadows.ShadowBinder
 @Config(manifest = Config.NONE, sdk = [30], application = Application::class)
 class StartupLogProviderTest {
     private lateinit var provider: StartupLogProvider
-    private val uri = Uri.parse("content://cn.ying.sherverying.diagnostics/startup.log")
+    private val uri = Uri.parse("content://cn.ying.sheverying.diagnostics/startup.log")
 
     @Before fun prepare() {
         val app = RuntimeEnvironment.getApplication()
         provider = StartupLogProvider()
-        provider.attachInfo(app, ProviderInfo().apply { authority = "cn.ying.sherverying.diagnostics" })
+        provider.attachInfo(app, ProviderInfo().apply { authority = "cn.ying.sheverying.diagnostics" })
         val directory = File(app.createDeviceProtectedStorageContext().filesDir, "startup-logs")
         directory.mkdirs()
         File(directory, "startup.log").writeText("startup record\n")
@@ -42,7 +42,7 @@ class StartupLogProviderTest {
 
     @Test(expected = java.io.FileNotFoundException::class) fun shellCannotReadOtherFiles() {
         ShadowBinder.setCallingUid(2000)
-        provider.openFile(Uri.parse("content://cn.ying.sherverying.diagnostics/../shared_prefs/settings.xml"), "r")
+        provider.openFile(Uri.parse("content://cn.ying.sheverying.diagnostics/../shared_prefs/settings.xml"), "r")
     }
 
     @Test(expected = java.io.FileNotFoundException::class) fun shellCannotWrite() {

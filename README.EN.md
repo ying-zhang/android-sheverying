@@ -15,7 +15,8 @@ Startup and background recovery depend on the Android version, device vendor, an
 
 ## Compatibility
 
-- Application ID: `cn.ying.sherverying`.
+- Application ID: `cn.ying.sheverying`.
+- For the renamed package, follow the [migration steps](PACKAGE-MIGRATION.md); uninstall the previous package first.
 - Retains the Shizuku-compatible authority `moe.shizuku.privileged.api` and related service interfaces.
 - Minimum Android version: Android 11 (API 30).
 - Current version: `14.6.5`, `versionCode` `71`. App, service, and API versions are read from the root `version.properties` file.

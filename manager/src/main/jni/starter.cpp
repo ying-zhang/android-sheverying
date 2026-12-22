@@ -38,7 +38,7 @@
 #define EXIT_MANAGER_APP_LOOKUP_UNAVAILABLE 51
 #define STABLE_UPTIME_RESET_SECS 60
 
-#define PACKAGE_NAME "cn.ying.sherverying"
+#define PACKAGE_NAME "cn.ying.sheverying"
 #define SERVER_NAME "shizuku_server"
 #define SERVER_CLASS_PATH "rikka.shizuku.server.ShizukuService"
 
